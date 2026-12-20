@@ -951,10 +951,10 @@ class TabsExtraSortCommand(sublime_plugin.WindowCommand):
     def get_sort_module(self, module_name):
         """Import the sort_by module."""
 
-        import imp
+        from types import ModuleType
         path_name = os.path.join("Packages", os.path.normpath(module_name.replace('.', '/')))
         path_name += ".py"
-        module = imp.new_module(module_name)
+        module = ModuleType(module_name)
         sys.modules[module_name] = module
         exec(
             compile(
